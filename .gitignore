@@ -1,4 +1,30 @@
-# Dependencies and generated build / browser artifacts.
+# Only reviewed source roots and configuration are publication candidates.
+# Maintenance: every new top-level file or directory (for example LICENSE,
+# .github/ or SECURITY.md) stays ignored until a matching `!` entry is added
+# below. Ignored files do not appear in `git status`.
+/*
+!/.gitattributes
+!/.gitignore
+!/.prettierignore
+!/.prettierrc.json
+!/CHANGELOG.md
+!/README.md
+!/README.ko.md
+!/THIRD_PARTY_NOTICES.md
+!/package.json
+!/package-lock.json
+!/requirements.txt
+!/tsconfig.json
+!/.playwright/
+!/docs/
+!/extension/
+!/scripts/
+!/store/
+!/viewer/
+
+# Private reviews, local planning, dependencies and generated artifacts.
+workspace/
+sns/
 node_modules/
 dist/
 output/
@@ -7,8 +33,6 @@ output/
 __pycache__/
 *.py[cod]
 .venv/
-
-# User documents and local-only inputs must never enter the public source tree.
 private/
 local/
 snapshots/
@@ -16,8 +40,13 @@ deep review*/
 Deep Review.html
 review-*.md
 review-*.json
+*.zip
+*.pdf
+*.log
+*.tmp
+*.bak
 
-# Credentials and private signing material.
+# Credentials and private signing material remain excluded at every depth.
 .env
 .env.*
 !.env.example
@@ -28,3 +57,20 @@ review-*.json
 credentials*.json
 .DS_Store
 Thumbs.db
+
+# Private AI assistant guidelines stay local at every depth. Keep this list in
+# sync with the forbidden names in scripts/audit_public_source.py.
+AGENTS.md
+AGENTS.KO.md
+AGENTS.override.md
+AGENTS.override.KO.md
+CLAUDE.md
+CLAUDE.KO.md
+CLAUDE.local.md
+CLAUDE.local.KO.md
+GEMINI.md
+GEMINI.KO.md
+.agents/
+.claude/
+.gemini/
+.codex/

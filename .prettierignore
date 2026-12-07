@@ -2,6 +2,10 @@ node_modules/
 dist/
 output/
 .git/
+workspace/
+sns/
+.venv/
+.playwright-cli/
 viewer/assets/
 .playwright/extension.config.json
 store/assets/*.png

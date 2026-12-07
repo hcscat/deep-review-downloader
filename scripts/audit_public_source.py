@@ -14,6 +14,25 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {'.ts', '.js', '.mjs', '.py', '.css', '.html', '.md', '.txt', '.json', '.yml', '.yaml', '.svg', '.toml'}
+# Forbidden publication paths. Keep directory and AI-guideline names in sync
+# with .gitignore. All comparisons are case-insensitive for Windows checkouts.
+FORBIDDEN_DIRS = {'node_modules', 'dist', 'output', 'workspace', 'sns', 'private', 'local', 'snapshots', '.playwright-cli', '__pycache__', '.venv',
+                  '.agents', '.claude', '.gemini', '.codex'}
+FORBIDDEN_NAMES = {'agents.md', 'agents.ko.md', 'agents.override.md', 'agents.override.ko.md', 'claude.md', 'claude.ko.md',
+                   'claude.local.md', 'claude.local.ko.md', 'gemini.md', 'gemini.ko.md'}
+FORBIDDEN_PATHS = {'.playwright/extension.config.json'}
+FORBIDDEN_SUFFIXES = {'.zip', '.pdf', '.pem', '.key', '.p12', '.pfx', '.log', '.tmp', '.bak'}
+
+
+def is_forbidden(name: str) -> bool:
+    """Judge by Git path alone, so missing files and broken links are still checked."""
+    path = Path(name)
+    # Directory rules match parent components only, like `dir/` in .gitignore.
+    parents = [part.casefold() for part in path.parts[:-1]]
+    return (any(part in FORBIDDEN_DIRS for part in parents)
+            or path.name.casefold() in FORBIDDEN_NAMES
+            or path.as_posix().casefold() in FORBIDDEN_PATHS
+            or path.suffix.casefold() in FORBIDDEN_SUFFIXES)
 
 
 def candidate_paths() -> list[str]:
@@ -45,16 +64,18 @@ def scan(private_patterns: list[str]) -> dict:
     findings, records = [], []
     for name in candidate_paths():
         path = ROOT / name
-        if not path.is_file():
-            continue
-        if path.is_symlink():
+        # Reject local-only paths even if force-added, deleted or a broken link.
+        # Record both findings, then skip without reading the content, so a
+        # binary or non-UTF-8 private file cannot crash the report.
+        forbidden, symlink = is_forbidden(name), path.is_symlink()
+        if forbidden:
+            findings.append({'path': name, 'rule': 'forbidden-public-file'})
+        if symlink:
             findings.append({'path': name, 'rule': 'symlink-not-reviewed'})
+        if forbidden or symlink or not path.is_file():
             continue
         data = path.read_bytes()
         records.append({'path': name, 'bytes': len(data), 'sha256': sha256(data).hexdigest()})
-        parts = Path(name).parts
-        if any(part in ['node_modules', 'dist', 'output', 'private', 'snapshots'] for part in parts) or path.suffix.lower() in {'.zip', '.pdf', '.pem', '.key', '.p12', '.pfx'}:
-            findings.append({'path': name, 'rule': 'forbidden-public-file'})
         if path.suffix.lower() == '.png':
             # Generated PNGs should contain pixels only; no EXIF or text payload.
             with Image.open(path) as image:

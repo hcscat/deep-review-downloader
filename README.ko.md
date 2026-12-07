@@ -52,6 +52,9 @@ PDF는 이미지이므로 원본 PDF의 텍스트 검색·벡터 재렌더링을
 
 Node.js/npm과 Python 3.10 이상이 필요합니다.
 
+아래 명령은 저장소 루트에서 실행합니다. 로컬 작업(`workspace/`), 개발 빌드(`dist/`),
+테스트·검증 산출물(`output/`)은 Git에서 제외됩니다.
+
 ```powershell
 python -m pip install -r requirements.txt
 npm ci --ignore-scripts
