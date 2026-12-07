@@ -54,6 +54,9 @@ Paper pages are images, not the original searchable/vector PDF. Report is recons
 
 Requires Node.js/npm and Python 3.10+.
 
+Run the commands below from the repository root. Local work (`workspace/`),
+development builds (`dist/`) and test/verification output (`output/`) are excluded from Git.
+
 ```powershell
 python -m pip install -r requirements.txt
 npm ci --ignore-scripts
