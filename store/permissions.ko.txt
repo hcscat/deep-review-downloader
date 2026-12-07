@@ -11,7 +11,7 @@ downloads 사용 근거
 기기에서 생성한 단일 HTML Blob을 Chrome 다운로드로 저장하기 위해 필요합니다. 확장이 시작한 다운로드 ID만 추적하여 실제 완료·중단 여부와 저장 위치를 표시하며, 사용자가 선택하면 해당 파일을 폴더에서 표시합니다.
 
 원격 코드 사용
-아니요. 실행하는 JavaScript와 표시용 CSS·글꼴은 확장 패키지에 포함되어 있습니다. 원본 리뷰의 앱 스크립트는 내보내지 않습니다. 생성된 HTML은 내장 뷰어 런타임만 실행하고 외부 연결을 차단합니다.
+아니요. 실행하는 JavaScript와 표시용 CSS·글꼴은 확장 패키지에 포함되어 있습니다. 원본 리뷰의 앱 스크립트는 내보내지 않습니다. 생성된 HTML은 내장 뷰어 런타임만 실행하고 자동 외부 네트워크 요청을 차단합니다. 단, 사용자가 문서 안의 참조 링크를 직접 클릭해 여는 것은 별도입니다.
 
 호스트 권한
 배포 매니페스트에 host_permissions 또는 optional_host_permissions를 선언하지 않습니다. 테스트용 복사본의 제한된 fixture 권한은 배포 ZIP에 포함하지 않습니다.
@@ -26,5 +26,5 @@ Personally identifiable information: 선택한 문서에 이름·이메일 등 �
 처리한 데이터는 사용자가 요청한 오프라인 HTML 내보내기 기능에만 사용합니다. 판매·광고·신용도 평가·대출 판단에 사용하지 않습니다. 개발자는 확장이 처리한 리뷰 데이터에 접근하거나 이를 전송받지 않습니다.
 
 정책 URL
-https://hcscat.github.io/deep-review-downloader/privacy-policy.html
-예정 주소입니다. 아직 게시하지 않았으므로 실제 공개 후 로그인 없이 열리는지 확인하고 등록하세요.
+https://github.com/hcscat/deep-review-downloader/blob/main/docs/privacy.md
+현재 로그인 없이 열리는 공개 정책 문서입니다. 향후 웹스토어 제출 시 별도 호스팅 URL이 필요하면 그때 전환하고, 로그인 없이 열리는지 확인한 뒤 등록하세요.
