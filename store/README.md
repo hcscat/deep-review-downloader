@@ -2,7 +2,7 @@
 
 # 웹스토어 등록 자료
 
-대상은 확장 1.0.1입니다. 파일은 준비본이며 GitHub 업로드·정책 웹페이지 게시·웹스토어 제출은 수행하지 않습니다.
+대상은 확장 1.0.2입니다. GitHub Releases(`v1.0.2`) 배포는 완료되었으며, 이 폴더는 Chrome 웹 스토어 제출이 보류된 상태의 참고 자료입니다. 이 자료로 정책 웹페이지 게시나 웹스토어 제출을 수행하지 않습니다.
 
 | 파일 | 등록 용도 |
 |---|---|
@@ -16,7 +16,7 @@
 | `assets/screenshot-02-linked-feedback.png` | 하이라이트·코멘트 연결, 1280×800 |
 | `assets/screenshot-03-report.png` | Report 보기, 1280×800 |
 | `assets/screenshot-04-zoom.png` | 확대된 논문과 코멘트, 1280×800 |
-| `assets/promo-small.png` | 필수 홍보 이미지, 440×280 |
+| `assets/promo-small.png` | 선택 홍보 이미지, 440×280 |
 | `assets/promo-marquee.png` | 선택 홍보 이미지, 1400×560 |
 | `assets/promo-*.svg` | 편집 가능한 자체 홍보 이미지 원본 |
 
@@ -26,7 +26,7 @@
 
 ## 게시 전에 채울 값
 
-사용자가 지정한 게시자명과 공개 문의 이메일은 `release-settings.json` 및 개인정보처리방침에 반영했습니다. 해당 연락처는 의도적인 공개 정보이며 자동으로 개인 Git 설정에서 추출한 값이 아닙니다. 정책 URL은 GitHub Pages용 예정 주소로 설정했지만 아직 공개하지 않았습니다. `docs/privacy-publication.md`에 따라 게시한 뒤 로그인 없이 열리는지 확인하고 웹스토어에 등록하세요. 정책의 시행은 1.0.1 공개일부터입니다.
+사용자가 지정한 게시자명과 공개 문의 이메일은 `release-settings.json` 및 개인정보처리방침에 반영했습니다. 해당 연락처는 의도적인 공개 정보이며 자동으로 개인 Git 설정에서 추출한 값이 아닙니다. 현재 실제로 열리는 공개 정책 문서는 GitHub의 `docs/privacy.md`이며, `release-settings.json`의 정책 URL도 이 주소입니다. 웹스토어 제출이 보류 중이므로 GitHub Pages 게시 여부와 정책 시행일은 제출을 재개할 때 결정합니다. 그때 정책 URL이 로그인 없이 열리는지 확인한 뒤 등록하세요.
 
 심사용 `[REVIEWER_ACCESSIBLE_DOCUMENT_URL]`은 심사자가 실제로 접근할 수 있는 샘플로 바꾸세요. 개인 Google 계정의 비밀번호를 제공하지 마세요. 로컬 가상 테스트는 실서비스 접근 권한을 제공하지 않습니다.
 
