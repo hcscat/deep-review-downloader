@@ -6,7 +6,7 @@
     "message": "Save the open Deep Review as one interactive offline HTML file."
   },
   "actionTitle": {
-    "message": "Save Deep Review as HTML"
+    "message": "Save this Deep Review as HTML, or open Deep Review from another tab"
   },
   "startOnReview": {
     "message": "Click the extension button in a tab displaying a Deep Review."

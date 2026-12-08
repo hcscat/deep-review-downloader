@@ -6,7 +6,7 @@
     "message": "열려 있는 Deep Review를 상호작용 가능한 오프라인 단일 HTML로 저장합니다."
   },
   "actionTitle": {
-    "message": "Deep Review를 단일 HTML로 저장"
+    "message": "리뷰 페이지는 단일 HTML로 저장, 다른 탭에서는 Deep Review 열기"
   },
   "startOnReview": {
     "message": "Deep Review 리뷰가 표시된 탭에서 확장 버튼을 눌러 주세요."

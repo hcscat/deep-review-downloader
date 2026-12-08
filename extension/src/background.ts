@@ -9,18 +9,21 @@ async function badge(tabId: number, text: string, error = false) {
     .setBadgeBackgroundColor({ tabId, color: error ? "#b3261e" : "#1a73e8" })
     .catch(() => {});
 }
-/** Open an export task using the temporary activeTab grant from a user action. */
+/** Fixed start page; nothing from the clicked tab is carried over. */
+export const DEEP_REVIEW_URL = "https://research.google/deepreview";
+
+/** Export a review tab, or open Deep Review when the tab cannot be exported. */
 export async function exportCurrentTab(tab: chrome.tabs.Tab) {
+  if (!supportedUrl(tab.url || "")) {
+    await chrome.tabs.create({ url: DEEP_REVIEW_URL, active: true });
+    return;
+  }
   if (tab.id === undefined) return;
+  // The export page uses the temporary activeTab grant from this user action.
   const url = new URL(chrome.runtime.getURL("export.html"));
-  if (supportedUrl(tab.url || ""))
-    url.searchParams.set("sourceTabId", String(tab.id));
-  else url.searchParams.set("error", m("startOnReview"));
+  url.searchParams.set("sourceTabId", String(tab.id));
   await badge(tab.id, "…");
-  await chrome.tabs.create({
-    url: url.href,
-    active: !supportedUrl(tab.url || ""),
-  });
+  await chrome.tabs.create({ url: url.href, active: false });
 }
 chrome.action.onClicked.addListener((tab) => {
   void exportCurrentTab(tab).catch(() => {});
