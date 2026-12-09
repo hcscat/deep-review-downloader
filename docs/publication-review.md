@@ -1,6 +1,6 @@
 # Pre-publication review
 
-Current candidate: 1.0.2. GitHub-only distribution; Chrome Web Store is on hold. No source upload or release publication is performed by this repository's scripts.
+Historical review record for version 1.0.2; it was not repeated for 1.1.0. At that time: GitHub-only distribution; Chrome Web Store is on hold. No source upload or release publication is performed by this repository's scripts.
 
 Public content is limited to extension/viewer source, authored documentation, licensed fonts, synthetic fixtures/tests, generated fictional screenshots and earlier store reference artwork. Real documents, review bodies/IDs, authenticated browser state, keys/tokens, machine paths, IP/MAC addresses and private audit artifacts are excluded.
 
