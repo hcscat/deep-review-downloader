@@ -38,7 +38,7 @@ Distribution is through **GitHub Releases only**. Chrome Web Store publication i
 4. Pin **Deep Review HTML Exporter**, sign in to Deep Review normally, open a review and click the exporter once.
 5. Wait for **HTML file saved** / the ✓ badge. Open the downloaded HTML; the default folder is `DeepReview/` under Chrome's download directory.
 
-From the current source build (and the next release), clicking the button on any other tab opens Deep Review in a new tab; clicking it on an open review saves that review as offline HTML.
+Clicking the button on any other tab opens Deep Review in a new tab; clicking it on an open review saves that review as offline HTML.
 
 Release installation needs no Node.js or Python. GitHub does not automatically update unpacked extensions: download a new release, replace the installed files, reload the extension and refresh the source review tab. [Installation and troubleshooting](docs/install.md).
 

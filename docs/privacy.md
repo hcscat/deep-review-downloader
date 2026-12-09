@@ -1,10 +1,10 @@
 # Data handling
 
-Applies to version 1.0.2. This describes the implementation, not Google authorization.
+Applies to version 1.1.0. This describes the implementation, not Google authorization.
 
 The exporter processes the selected review's page pixels, overall feedback, comments, severity/page labels and highlight geometry. It includes document/review identifiers, name, cleaned source URL and export time in the HTML for offline reading and source identification.
 
-It does not read passwords, cookies, authentication tokens, site storage or full browsing history. Captured reviews are not uploaded to a developer server or analytics service. Mode/filter/scroll events may cause the original site to make its own requests. Permissions: `activeTab`, `scripting`, `downloads`. Download queries and cancellation use the job's own ID.
+It does not read passwords, cookies, authentication tokens, site storage or full browsing history. Captured reviews are not uploaded to a developer server or analytics service. Mode/filter/scroll events may cause the original site to make its own requests. Permissions: `activeTab`, `scripting`, `downloads`. Download queries and cancellation use the job's own ID. Clicking the button on a tab that is not a supported review only opens the fixed address `https://research.google/deepreview` in a new tab; the current tab's URL, query and review data are not passed to it.
 
 ## Sanitization is not anonymization
 
